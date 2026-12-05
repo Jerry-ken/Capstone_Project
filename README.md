@@ -1,2 +1,2 @@
 # Capstone_Project
-Data Science and Machine Learning project focused on predicting customers at risk of financial stress.
+A Data Science and Machine Learning Capstone Project featuring Financial Stress Prediction and Clinic Health Analysis, alongside class notes and practical assignments.
