@@ -1,4 +1,4 @@
-#Data Science Class Assignments
+Data Science Class Assignments
 
 Name: Oso Kehinde Jeremiah
 
