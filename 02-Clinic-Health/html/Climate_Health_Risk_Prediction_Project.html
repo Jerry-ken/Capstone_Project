@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Climate_Health_Risk_Prediction_Revised.f</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>Climate_Health_Risk_Prediction_Project</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7802,7 +7802,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Climate-Risk-&amp;-Health-Prediction---Full-Project">Climate Risk &amp; Health Prediction - Full Project<a class="anchor-link" href="#Climate-Risk-&amp;-Health-Prediction---Full-Project">¶</a></h1><p><strong>Project framing based on the supplied data:</strong> for each recorded death in Uganda, predict whether the recorded cause is climate-sensitive (<code>is_climate_sensitive</code>: 1 = yes, 0 = no), using the available demographic, date, geographic and weather fields.</p>
+<h1 id="Climate-Risk-&amp;-Health-Prediction-Project">Climate Risk &amp; Health Prediction Project<a class="anchor-link" href="#Climate-Risk-&amp;-Health-Prediction-Project">¶</a></h1><p><strong>Project framing based on the supplied data:</strong> for each recorded death in Uganda, predict whether the recorded cause is climate-sensitive (<code>is_climate_sensitive</code>: 1 = yes, 0 = no), using the available demographic, date, geographic and weather fields.</p>
 <p>The project brief for this second project was not supplied, so this business framing is an interpretation of the target and columns in the dataset, not an instructor-confirmed brief. The model predicts the label among records of deaths; it does <strong>not</strong> predict which living people will die or become ill. Confirm the target interpretation and required submission metric/format with your instructor if one has been specified.</p>
 <p><strong>Why it may be useful:</strong> the analysis can help public-health teams explore patterns in recorded climate-sensitive causes of death and identify groups or areas for further investigation. Model associations do not establish that weather caused an individual death.</p>
 </div>
@@ -10219,23 +10219,23 @@ Best GB CV Log Loss: 0.5089
 <div class="jp-InputPrompt jp-InputArea-prompt">In [36]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Fix: the model was trained with age_group_eda, so the test data needs it too</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># the model was trained with age_group_eda, so the test data needs it too</span>
 <span class="n">age_bins</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mf">0.01</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">75</span><span class="p">,</span> <span class="mi">120</span><span class="p">]</span>
 <span class="n">age_labels</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Under 1"</span><span class="p">,</span> <span class="s2">"1-5"</span><span class="p">,</span> <span class="s2">"6-15"</span><span class="p">,</span> <span class="s2">"16-30"</span><span class="p">,</span> <span class="s2">"31-45"</span><span class="p">,</span> <span class="s2">"46-60"</span><span class="p">,</span> <span class="s2">"61-75"</span><span class="p">,</span> <span class="s2">"76+"</span><span class="p">]</span>
 <span class="n">X_test</span><span class="p">[</span><span class="s2">"age_group_eda"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">cut</span><span class="p">(</span><span class="n">X_test</span><span class="p">[</span><span class="s2">"age"</span><span class="p">],</span> <span class="n">bins</span><span class="o">=</span><span class="n">age_bins</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="n">age_labels</span><span class="p">,</span> <span class="n">include_lowest</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
-<span class="c1"># Make sure the test columns are in the same order as the training columns</span>
+
 <span class="n">X_test</span> <span class="o">=</span> <span class="n">X_test</span><span class="p">[</span><span class="n">X</span><span class="o">.</span><span class="n">columns</span><span class="p">]</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Train features:"</span><span class="p">,</span> <span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="s2">"| Test features:"</span><span class="p">,</span> <span class="n">X_test</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
 
-<span class="c1"># Refit the selected model on all labelled training records</span>
+<span class="c1"># Refiting the selected model on all labelled training records</span>
 <span class="n">final_model</span> <span class="o">=</span> <span class="n">best_model</span>
 <span class="n">final_model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
 
-<span class="c1"># Predict the probability of is_climate_sensitive for each test record</span>
+<span class="c1"># Predicting the probability of is_climate_sensitive for each test record</span>
 <span class="n">test_probabilities</span> <span class="o">=</span> <span class="n">final_model</span><span class="o">.</span><span class="n">predict_proba</span><span class="p">(</span><span class="n">X_test</span><span class="p">)[:,</span> <span class="mi">1</span><span class="p">]</span>
 
-<span class="c1"># Build and save the submission file (ID + probability)</span>
+<span class="c1"># Building and saving the submission file (ID + probability)</span>
 <span class="n">submission</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
     <span class="n">ID_COLUMN</span><span class="p">:</span> <span class="n">test</span><span class="p">[</span><span class="n">ID_COLUMN</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
     <span class="n">TARGET</span><span class="p">:</span> <span class="n">test_probabilities</span>
