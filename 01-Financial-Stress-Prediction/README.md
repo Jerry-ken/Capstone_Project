@@ -41,12 +41,18 @@ Project Workflow
 
 Project Files
 
-The completed project will include:
+## Project Status
 
-* Jupyter Notebook (.ipynb)
-* HTML Report (.html)
-* Relevant documentation and supporting files
+Status: Completed
 
-Project Status
+The Financial Stress Prediction project has been completed. The repository contains the Jupyter Notebook, HTML report, and supporting documentation.
 
-In Progress.
+Project Deliverables
+
+* Jupyter Notebook: Contains the data analysis, preprocessing, feature engineering, model development, evaluation, and final prediction workflow.
+* HTML Report: Provides an accessible, browser-readable version of the notebook.
+* README Documentation: Explains the project objectives, methodology, repository structure, and relevant instructions.
+
+### Project Objective
+
+To develop a machine learning classification model that identifies customers who may experience liquidity stress within the next 30 days using mobile money transaction data.
