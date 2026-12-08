@@ -1,4 +1,4 @@
-Climate-Sensitive Health Prediction
+# Climate-Sensitive Health Prediction
 
 A machine learning project developed with Python to predict whether a health case is climate-sensitive using weather and geographical information.
 
@@ -54,6 +54,6 @@ Limitations
 
 The dataset is relatively small, and the model uses only the available weather and geographical features. Predictions should support, not replace, professional judgement.
 
-Project Status
+## Project Status
 
 Completed
